@@ -353,3 +353,25 @@ musicBtn.addEventListener('click', () => {
     musicBtn.setAttribute('aria-pressed', 'false');
   }
 });
+
+/* ---------- Birthday countdown ---------- */
+const birthdayTime = new Date('2026-12-06T00:00:00+05:30').getTime(); // 6 Dec, 12:00 AM IST
+
+function updateCountdown() {
+  const left = Math.max(0, birthdayTime - Date.now());
+  const pad = (n) => String(n).padStart(2, '0');
+  $('cdDays').textContent = pad(Math.floor(left / 86400000));
+  $('cdHours').textContent = pad(Math.floor(left / 3600000) % 24);
+  $('cdMins').textContent = pad(Math.floor(left / 60000) % 60);
+  $('cdSecs').textContent = pad(Math.floor(left / 1000) % 60);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ---------- Cake: tap to blow out the candle ---------- */
+$('cake').addEventListener('click', () => {
+  if ($('cake').classList.contains('out')) return;
+  $('cake').classList.add('out');
+  $('cakeHint').textContent = 'Happy Birthday En Thangameyyy 🎉';
+  confettiBurst(140);
+});

@@ -35,7 +35,12 @@
     <section id="birthday" class="section hero">
       <h2 class="display reveal">Happy Birthday, En Thangameyyy ❤️</h2>
       <p class="lead reveal">Today isn't just your birthday...<br>it's a celebration of the person who makes my world a little more beautiful.</p>
-      <a href="#story" class="scroll-hint reveal" aria-label="Scroll down">⌄</a>
+      <div class="countdown reveal" id="countdown">
+        <div class="cd-box"><span id="cdDays">00</span><small>Days</small></div>
+        <div class="cd-box"><span id="cdHours">00</span><small>Hours</small></div>
+        <div class="cd-box"><span id="cdMins">00</span><small>Minutes</small></div>
+        <div class="cd-box"><span id="cdSecs">00</span><small>Seconds</small></div>
+      </div>
     </section>
 
     <!-- 3. OUR STORY -->
@@ -79,6 +84,11 @@
       <h2 class="title reveal">Wait... There's One More Thing 👀</h2>
       <button id="secretBtn" class="btn reveal" type="button">Reveal My Final Surprise 🎁</button>
       <div class="secret-msg" id="secretMsg">
+        <button id="cake" class="cake" type="button" aria-label="Blow out the candle">
+          <span class="flame"></span><span class="candle"></span>
+          <span class="tier top"></span><span class="tier bottom"></span><span class="plate"></span>
+        </button>
+        <p class="cake-hint" id="cakeHint">Make a wish and tap the cake 🎂</p>
         <p class="display">You're My Favorite Person ❤️</p>
         <p class="lead">No matter how many birthdays come and go,<br>I hope I get to celebrate many more of them with you.</p>
       </div>

@@ -209,3 +209,33 @@ body.dimmed #secret .title, body.dimmed #secret .lead { color: var(--champagne);
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Countdown ---------- */
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; width: 100%; max-width: 34rem; margin: 1rem auto 0; }
+.cd-box { background: rgba(255, 255, 255, .55); border: 1px solid var(--gold-soft); border-radius: 16px; padding: .8rem .25rem; }
+.cd-box span { display: block; font-size: clamp(1.6rem, 7vw, 2.8rem); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.cd-box small { font-family: var(--sans); font-size: .75rem; color: var(--gold); }
+
+/* Timeline starts right below the birthday message */
+#birthday { min-height: auto; padding-bottom: 1rem; }
+#story { padding-top: 2rem; }
+
+/* Phones: keep every timeline card left-aligned */
+@media (max-width: 700px) { .t-item:nth-child(odd) { text-align: left; } }
+
+/* ---------- Cake with candle ---------- */
+.cake { display: flex; flex-direction: column; align-items: center; margin: 0 auto; padding: 0; background: none; border: 0; }
+.cake span { display: block; }
+.flame { width: 18px; height: 30px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: radial-gradient(circle at 50% 70%, #fff7c2, #ffb52e 55%, #ff6a1f); box-shadow: 0 0 25px 8px rgba(255, 181, 46, .55); animation: flicker .5s ease-in-out infinite alternate; transform-origin: bottom; transition: opacity .4s; }
+@keyframes flicker { from { transform: scale(1) rotate(-3deg); } to { transform: scale(1.12, .92) rotate(3deg); } }
+.cake.out .flame { opacity: 0; }
+.candle { width: 14px; height: 55px; border-radius: 4px 4px 0 0; background: repeating-linear-gradient(45deg, #fffaf2 0 6px, var(--rose) 6px 12px); }
+.tier { position: relative; height: 62px; border-radius: 14px 14px 4px 4px; }
+.tier::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 24px; border-radius: 14px 14px 0 0; background: radial-gradient(circle at 12px 12px, #fffaf2 12px, transparent 13px) 0 0 / 24px 24px repeat-x; }
+.tier.top { width: 144px; background: #d98a96; }
+.tier.bottom { width: 216px; background: #8c2f47; }
+.plate { width: 260px; height: 12px; border-radius: 50%; background: var(--gold-soft); }
+.cake-hint { margin: 1rem 0 2rem; color: var(--gold-soft); font-style: italic; }
+body:not(.dimmed) .cake-hint, body:not(.dimmed) #secret .secret-msg .display { color: var(--burgundy); }
+.secret-msg { visibility: hidden; }
+.secret-msg.show { visibility: visible; transition: opacity 1.6s var(--ease), transform 1.6s var(--ease); }
